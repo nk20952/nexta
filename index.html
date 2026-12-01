@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>NEXT A</title>
   <meta name="description" content="3分でわかる、僕らのリアル経済＆ライフ" />
-  <meta name="theme-color" content="#ffffff" />
-  <!-- テスト期間中は検索エンジンに載せない（一般公開するときに削除） -->
-  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#FAF9F6" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -15,185 +13,179 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="NEXT A" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;800&display=swap" />
   <script src="config.js"></script>
   <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { paper: '#FAF9F6', ink: '#111111', verm: '#D9381E' },
+          fontFamily: {
+            serif: ['"Noto Serif JP"', '"Hiragino Mincho ProN"', '"Yu Mincho"', 'serif'],
+            sans: ['"Hiragino Sans"', '"Hiragino Kaku Gothic ProN"', '"Noto Sans JP"', '"Yu Gothic"', 'Meiryo', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root { --navy: #0d3b78; --nav-h: 56px; }
+    :root { --nav-h: 52px; }
     html { -webkit-text-size-adjust: 100%; }
-    body { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; }
+    body { background: #FAF9F6; }
     .no-scrollbar { scrollbar-width: none; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
-    .text-navy { color: var(--navy); }
-    .bg-navy { background: var(--navy); }
-    .border-navy { border-color: var(--navy); }
+    .label { font-size: 10.5px; letter-spacing: .18em; font-weight: 700; }
+    .tab[aria-selected="true"] { color: #111111; border-bottom-color: #D9381E; }
+    .nav-btn[aria-current="page"] { color: #111111; }
+    .nav-btn[aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 50%; width: 18px; height: 2px; margin-left: -9px; background: #D9381E; }
     @keyframes eq { 0%,100% { transform: scaleY(.35) } 50% { transform: scaleY(1) } }
-    .eq span { display:inline-block; width:3px; height:12px; margin:0 1px; background:currentColor; border-radius:2px; transform-origin:bottom; animation:eq .9s ease-in-out infinite; }
+    .eq span { display:inline-block; width:2px; height:11px; margin:0 1px; background:currentColor; transform-origin:bottom; animation:eq .9s ease-in-out infinite; }
     .eq span:nth-child(2) { animation-delay:.15s } .eq span:nth-child(3) { animation-delay:.3s }
-    @keyframes up { from { transform: translateY(32px); opacity: .6 } to { transform: none; opacity: 1 } }
-    .sheet-in { animation: up .22s ease-out; }
+    @keyframes fade { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
+    .sheet-in { animation: fade .2s ease-out; }
     @media (prefers-reduced-motion: reduce) { .eq span, .animate-pulse, .sheet-in { animation: none !important } }
     .safe-top { padding-top: env(safe-area-inset-top, 0px); }
-    .tab[aria-selected="true"] { color: #111827; border-bottom-color: var(--navy); }
-    .nav-btn[aria-current="page"] { color: var(--navy); }
-    .photo { background: var(--ph, #e5e7eb); }
   </style>
 </head>
-<body class="bg-gray-100 text-gray-900 antialiased">
-  <div class="max-w-md mx-auto bg-white min-h-screen" style="padding-bottom: calc(var(--nav-h) + 130px + env(safe-area-inset-bottom, 0px))">
-    <!-- ヘッダー：ロゴ・タブ・相場の帯 -->
-    <header class="bg-white sticky top-0 z-20 border-b border-gray-200 safe-top">
-      <div class="px-4 h-[52px] flex justify-between items-center gap-3">
-        <div class="flex items-baseline gap-2 min-w-0">
-          <h1 class="text-[22px] font-black tracking-tight leading-none">NEXT <span class="text-navy">A</span></h1>
-          <span id="viewTitle" class="text-xs font-bold text-gray-500 truncate">トップ</span>
-        </div>
-        <!-- 5回タップでインサイト分析ビュー（管理者向けの隠しコマンド） -->
-        <button id="betaBadge" class="shrink-0 text-[11px] border border-gray-300 text-gray-500 px-2 py-0.5 rounded font-bold select-none" aria-label="Beta">Beta</button>
+<body class="bg-paper text-ink font-sans antialiased">
+  <div class="max-w-md mx-auto bg-paper min-h-screen border-x border-black/10" style="padding-bottom: calc(var(--nav-h) + 120px + env(safe-area-inset-bottom, 0px))">
+
+    <!-- マストヘッド -->
+    <header class="safe-top">
+      <div class="px-5 pt-7 pb-5 text-center border-b border-black/15">
+        <p id="dateline" class="label text-ink/45"></p>
+        <h1 class="mt-2 font-serif text-[42px] font-extrabold tracking-tight leading-none">NEXT A</h1>
+        <p class="mt-2.5 text-[11.5px] tracking-[.08em] text-ink/60">3分でわかる、僕らのリアル経済＆ライフ</p>
       </div>
-      <nav id="tabs" class="flex overflow-x-auto no-scrollbar px-2 border-t border-gray-200" role="tablist" aria-label="カテゴリー"></nav>
-      <div id="ticker" class="flex items-center gap-4 overflow-x-auto no-scrollbar px-4 h-8 border-t border-gray-200 text-xs whitespace-nowrap tabular-nums"></div>
     </header>
+    <nav id="tabs" class="sticky top-0 z-20 bg-paper/95 backdrop-blur flex overflow-x-auto no-scrollbar px-3 border-b border-black/15" role="tablist" aria-label="カテゴリー"></nav>
 
     <!-- トップ -->
     <main id="viewHome">
       <div id="lead"></div>
 
-      <section class="px-4" aria-labelledby="picksHead">
-        <h2 id="picksHead" class="mt-5 mb-1 pl-2.5 border-l-4 border-navy text-[15px] font-black leading-tight">編集部ピック <span class="text-xs font-bold text-gray-400">3分でわかる</span></h2>
+      <section class="px-5 pt-10" aria-labelledby="picksHead">
+        <p class="label text-verm">EDITOR'S PICKS</p>
+        <h2 id="picksHead" class="mt-1 pb-2 border-b-2 border-ink font-serif text-[22px] font-extrabold">編集部ピック</h2>
         <div id="picks"></div>
       </section>
 
-      <section id="poll" class="px-4" aria-label="アンケート"></section>
+      <section id="poll" class="px-5" aria-label="アンケート"></section>
 
-      <section id="liveSection" class="px-4 scroll-mt-28" aria-labelledby="liveHead">
-        <div class="mt-6 mb-1 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <h2 id="liveHead" class="pl-2.5 border-l-4 border-navy text-[15px] font-black leading-tight">最新トレンド</h2>
-            <p id="liveUpdated" class="pl-3.5 mt-1 text-[11px] text-gray-400 truncate"></p>
+      <section id="liveSection" class="px-5 pt-10 scroll-mt-12" aria-labelledby="liveHead">
+        <p class="label text-verm">LATEST</p>
+        <div class="mt-1 pb-2 border-b-2 border-ink flex items-end justify-between gap-3">
+          <h2 id="liveHead" class="font-serif text-[22px] font-extrabold">最新トレンド</h2>
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="liveUpdated" class="text-[11px] text-ink/50 truncate"></span>
+            <button id="reload" class="shrink-0 w-8 h-8 grid place-items-center border border-black/15" aria-label="更新"></button>
           </div>
-          <button id="reload" class="shrink-0 h-8 px-3 rounded border border-gray-300 text-xs font-bold text-gray-600">↻ 更新</button>
         </div>
         <div id="live" aria-live="polite"></div>
       </section>
 
-      <p class="px-4 mt-6 text-[11px] text-gray-400 leading-relaxed">
-        ※編集部ピックはサンプル記事です。最新トレンドは各サイトの公開RSS（日経以外）から見出しと概要の一部を表示し、全文は元記事へリンクしています。写真はイメージです（Unsplash／無料ライセンス）。相場の数値はサンプルです。音声はブラウザの読み上げ機能を使っています。
-      </p>
-      <p class="px-4 mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px]">
-        <a href="privacy.html" class="text-navy font-bold underline underline-offset-2">プライバシーポリシー</a>
-        <button data-consent-settings class="text-navy font-bold underline underline-offset-2">データ利用の設定</button>
-      </p>
+      <footer class="px-5 mt-12 pt-5 border-t-2 border-ink">
+        <p class="font-serif text-lg font-extrabold">NEXT A</p>
+        <p class="mt-1 text-[11px] text-ink/50 leading-relaxed">Photo: Unsplash ／ News: 各社公開RSS ／ 記事内の数値と声はサンプル</p>
+        <p class="mt-3 flex gap-5 text-[11px] font-bold">
+          <a href="privacy.html" class="underline underline-offset-4 decoration-black/30">プライバシー</a>
+          <button data-consent-settings class="underline underline-offset-4 decoration-black/30">データ設定</button>
+        </p>
+      </footer>
     </main>
 
     <!-- 気になる -->
-    <main id="viewSaved" class="hidden px-4">
-      <h2 class="mt-5 mb-1 pl-2.5 border-l-4 border-navy text-[15px] font-black leading-tight">気になる記事</h2>
+    <main id="viewSaved" class="hidden px-5 pt-8">
+      <p class="label text-verm">SAVED</p>
+      <h2 class="mt-1 pb-2 border-b-2 border-ink font-serif text-[22px] font-extrabold">気になる</h2>
       <div id="saved"></div>
     </main>
   </div>
 
-  <!-- 画面下：iPhone向け案内＋再生中バー -->
+  <!-- 画面下：同意・iPhone案内・再生中 -->
   <div class="fixed inset-x-0 z-30 pointer-events-none" style="bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px))">
-    <div class="max-w-md mx-auto px-3 pb-2 space-y-2">
-      <!-- データ利用の同意（初回のみ表示。設定からいつでも変更可） -->
-      <div id="consentBanner" class="hidden pointer-events-auto bg-white border border-gray-200 rounded-xl shadow-lg px-4 py-3" role="dialog" aria-labelledby="consentTitle">
-        <p id="consentTitle" class="text-[13px] font-black">📊 アプリづくりに協力してください</p>
-        <p class="mt-1 text-xs text-gray-600 leading-relaxed">
-          どの記事が「気になる」と押されたかなどを<b>匿名で</b>集めて、記事づくりとトレンド分析に使います。名前・メールアドレスなど、あなたが誰かわかる情報は集めません。
-          <a href="privacy.html" class="text-navy font-bold underline underline-offset-2">くわしく</a>
-        </p>
+    <div class="max-w-md mx-auto">
+      <div id="consentBanner" class="hidden pointer-events-auto bg-ink text-paper px-5 py-3.5" role="dialog" aria-label="データの利用">
+        <p class="text-[12.5px] leading-relaxed">匿名の閲覧データを記事づくりに使います。<a href="privacy.html" class="underline underline-offset-4 decoration-white/40 ml-1">詳細</a></p>
         <div class="mt-2.5 flex gap-2">
-          <button data-consent="yes" class="flex-1 h-10 rounded-full bg-navy text-white text-[13px] font-bold">協力する</button>
-          <button data-consent="no" class="flex-1 h-10 rounded-full border border-gray-300 text-[13px] font-bold text-gray-600">協力しない</button>
+          <button data-consent="yes" class="flex-1 h-9 bg-paper text-ink text-[12.5px] font-bold">許可する</button>
+          <button data-consent="no" class="flex-1 h-9 border border-white/40 text-[12.5px] font-bold">許可しない</button>
         </div>
       </div>
-      <div id="iosBanner" class="hidden pointer-events-auto bg-white border border-gray-200 rounded-xl shadow-lg px-3 py-2.5 flex items-start gap-3">
-        <img src="icons/icon-192.png" alt="" class="w-10 h-10 rounded-lg shrink-0" />
-        <p class="text-xs text-gray-700 leading-relaxed flex-1 min-w-0">
-          <b class="text-gray-900">ホーム画面に追加するとアプリとして使えます</b><br />
-          共有ボタン <span aria-hidden="true">⬆︎</span> から「ホーム画面に追加」を選んでください。
-        </p>
-        <button id="iosBannerClose" class="shrink-0 w-9 h-9 -mr-1 -mt-1 rounded-full text-gray-400 text-lg" aria-label="案内を閉じる">✕</button>
+      <div id="iosBanner" class="hidden pointer-events-auto bg-paper border-t border-x border-ink px-5 py-3 flex items-center gap-3">
+        <p class="flex-1 min-w-0 text-[12.5px] leading-relaxed"><b>ホーム画面に追加</b>でアプリとして使えます。共有 → ホーム画面に追加</p>
+        <button id="iosBannerClose" class="shrink-0 w-8 h-8 grid place-items-center" aria-label="閉じる"></button>
       </div>
-      <div id="player" class="hidden pointer-events-auto bg-white border border-gray-200 rounded-xl shadow-lg px-3 py-2 flex items-center gap-3">
-        <span class="eq text-navy shrink-0" aria-hidden="true"><span></span><span></span><span></span></span>
+      <div id="player" class="hidden pointer-events-auto bg-ink text-paper px-5 py-2.5 flex items-center gap-3">
+        <span class="eq text-verm shrink-0" aria-hidden="true"><span></span><span></span><span></span></span>
         <div class="min-w-0 flex-1">
-          <p class="text-[11px] text-gray-500">🎧 再生中</p>
+          <p class="label text-paper/50">NOW PLAYING</p>
           <p id="playerTitle" class="text-[13px] font-bold truncate"></p>
         </div>
-        <button id="playerStop" class="shrink-0 h-10 px-4 rounded-full bg-navy text-white text-sm font-bold">⏹ 停止</button>
+        <button id="playerStop" class="shrink-0 h-9 px-4 border border-white/40 text-[12.5px] font-bold">停止</button>
       </div>
     </div>
   </div>
 
-  <!-- 下部タブバー -->
-  <nav class="fixed inset-x-0 bottom-0 z-30 bg-white border-t border-gray-200" style="padding-bottom: env(safe-area-inset-bottom, 0px)" aria-label="メイン">
+  <!-- 下部ナビ -->
+  <nav class="fixed inset-x-0 bottom-0 z-30 bg-paper border-t border-black/15" style="padding-bottom: env(safe-area-inset-bottom, 0px)" aria-label="メイン">
     <div class="max-w-md mx-auto grid grid-cols-3" style="height: var(--nav-h)">
-      <button class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-gray-500" data-nav="home" aria-current="page">
-        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>トップ
-      </button>
-      <button class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-gray-500" data-nav="live">
-        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>最新
-      </button>
-      <button class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-gray-500" data-nav="saved">
-        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>気になる
-      </button>
+      <button class="nav-btn relative text-[12px] font-bold text-ink/40" data-nav="home" aria-current="page">トップ</button>
+      <button class="nav-btn relative text-[12px] font-bold text-ink/40" data-nav="live">最新</button>
+      <button class="nav-btn relative text-[12px] font-bold text-ink/40" data-nav="saved">気になる</button>
     </div>
   </nav>
 
-  <!-- 記事詳細シート -->
-  <div id="sheet" class="hidden fixed inset-0 z-40 bg-black/40 flex justify-center items-end" aria-hidden="true">
-    <div class="sheet-in w-full max-w-md h-[92vh] bg-white rounded-t-2xl overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-      <div class="sticky top-0 z-10 bg-white border-b border-gray-200 h-12 px-4 flex items-center justify-between">
-        <span id="sheetCat" class="text-xs font-bold"></span>
-        <button id="sheetClose" class="w-9 h-9 -mr-2 rounded-full text-gray-500 text-lg" aria-label="閉じる">✕</button>
+  <!-- 記事ページ -->
+  <div id="sheet" class="hidden fixed inset-0 z-40 bg-paper overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-in max-w-md mx-auto min-h-screen border-x border-black/10 safe-top">
+      <div class="sticky top-0 z-10 bg-paper/95 backdrop-blur border-b border-black/15 h-12 px-5 flex items-center justify-between">
+        <span id="sheetCat" class="label text-verm"></span>
+        <button id="sheetClose" class="w-9 h-9 -mr-2 grid place-items-center" aria-label="閉じる"></button>
       </div>
-      <div id="sheetBody" class="pb-10"></div>
+      <div id="sheetBody" class="pb-16"></div>
     </div>
   </div>
 
-  <!-- トースト -->
-  <div id="toast" class="hidden fixed left-1/2 -translate-x-1/2 z-50 bg-gray-900 text-white text-sm px-4 py-2.5 rounded-lg shadow-lg max-w-[calc(100%-32px)]" style="bottom: calc(var(--nav-h) + 90px)" role="status"></div>
-
-  <!-- インサイト分析ビュー（管理者向け） -->
-  <div id="insight" class="hidden fixed inset-0 z-50 bg-gray-50 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="insightTitle">
-    <div class="max-w-md mx-auto min-h-screen safe-top">
-      <div class="sticky top-0 bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between">
-        <div>
-          <p class="text-[11px] text-gray-400 font-bold">ADMIN</p>
-          <h2 id="insightTitle" class="text-base font-black">インサイト分析</h2>
-        </div>
-        <button id="insightClose" class="h-10 px-4 rounded-full bg-gray-100 text-sm font-bold">閉じる</button>
-      </div>
-      <div id="insightBody" class="p-4 space-y-5 pb-16"></div>
-    </div>
-  </div>
+  <div id="toast" class="hidden fixed left-1/2 -translate-x-1/2 z-50 bg-ink text-paper text-[13px] px-4 py-2.5 max-w-[calc(100%-32px)]" style="bottom: calc(var(--nav-h) + 80px)" role="status"></div>
 
   <script>
     'use strict';
+    // ================= アイコン（線画） =================
+    const svg = (d, cls = 'w-[18px] h-[18px]', sw = 1.5, fill = 'none') =>
+      `<svg viewBox="0 0 24 24" class="${cls}" fill="${fill}" stroke="currentColor" stroke-width="${sw}" stroke-linecap="square" aria-hidden="true">${d}</svg>`;
+    const ICON = {
+      listen: (c) => svg('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15h3v5H4zM17 15h3v5h-3z"/>', c),
+      stop: (c) => svg('<path d="M7 7h10v10H7z"/>', c),
+      heart: (on, c) => svg('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/>', c, 1.5, on ? 'currentColor' : 'none'),
+      share: (c) => svg('<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v8h14v-8"/>', c),
+      ext: (c) => svg('<path d="M7 17 17 7M9 7h8v8"/>', c),
+      close: (c) => svg('<path d="M6 6l12 12M18 6 6 18"/>', c || 'w-5 h-5'),
+      refresh: (c) => svg('<path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/>', c || 'w-4 h-4'),
+      arrow: (c) => svg('<path d="M4 12h15M14 7l5 5-5 5"/>', c || 'w-4 h-4'),
+      check: (c) => svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', c || 'w-3.5 h-3.5', 2.5)
+    };
+
     // ================= データ =================
     const CATEGORIES = [
-      { key: 'all', label: 'すべて' },
-      { key: 'money', label: 'マネー・新NISA', text: 'text-emerald-700', bar: 'bg-emerald-500', ph: '#d1fae5', emoji: '💴' },
-      { key: 'career', label: 'キャリア・AI', text: 'text-blue-700', bar: 'bg-blue-500', ph: '#dbeafe', emoji: '💼' },
-      { key: 'fashion', label: 'ファッション・消費', text: 'text-pink-700', bar: 'bg-pink-500', ph: '#fce7f3', emoji: '👕' },
-      { key: 'recipe', label: '時短レシピ・節約', text: 'text-amber-700', bar: 'bg-amber-500', ph: '#fef3c7', emoji: '🍳' }
+      { key: 'all', label: 'すべて', en: 'ALL' },
+      { key: 'money', label: 'マネー・新NISA', en: 'MONEY' },
+      { key: 'career', label: 'キャリア・AI', en: 'CAREER' },
+      { key: 'fashion', label: 'ファッション・消費', en: 'STYLE' },
+      { key: 'recipe', label: '時短レシピ・節約', en: 'LIFE' }
     ];
-    const OTHER = { key: 'other', label: 'トレンド', text: 'text-gray-600', bar: 'bg-gray-400', ph: '#e5e7eb', emoji: '⚡' };
+    const OTHER = { key: 'other', label: 'トレンド', en: 'TREND' };
     const catOf = (key) => CATEGORIES.find((c) => c.key === key && c.key !== 'all') || OTHER;
 
-    // 写真：Unsplash（無料ライセンス・商用可・クレジット不要）。顔やロゴが目立たないものを選定
+    // 写真：Unsplash（無料ライセンス・商用可・クレジット不要）
     const PHOTO = {
-      c1: '1580519542036-c47de6196ba5', // 各国の紙幣
-      c2: '1611974789855-9c2a0a7236a3', // 株価チャート
-      c3: '1532356884227-66d7c0e9e4c2', // スマホを持つ手
-      c4: '1637689113621-73951984fcc1', // ノートとコーヒー
-      c5: '1637228393246-c38a4b3d2011', // 古着のラック
-      c6: '1617114919297-3c8ddb01f599', // ジャケットの着こなし
-      c7: '1670398564097-0762e1b30b3a', // 鶏むね料理
-      c8: '1661234331365-cfbf8b758c03'  // ごはん
+      c1: '1580519542036-c47de6196ba5', c2: '1611974789855-9c2a0a7236a3', c3: '1532356884227-66d7c0e9e4c2', c4: '1637689113621-73951984fcc1',
+      c5: '1637228393246-c38a4b3d2011', c6: '1617114919297-3c8ddb01f599', c7: '1670398564097-0762e1b30b3a', c8: '1661234331365-cfbf8b758c03'
     };
-    // 最新トレンド（RSS）にはカテゴリー別のイメージ写真を割り当てる（記事元の写真は使わない）
+    // 最新トレンドにはカテゴリー別のイメージ写真（記事元の写真は使わない）
     const CAT_PHOTOS = {
       money: ['1534951009808-766178b47a4f', '1586974710160-55f48f417990', '1554224155-8d04cb21cd6c', '1607863680198-23d4b2565df0'],
       career: ['1484788984921-03950022c9ef', '1593642702821-c8da6771f0c6', '1758974643303-df01b895e6a7', '1595079676339-1534801ad6cf'],
@@ -202,9 +194,7 @@
       other: ['1606336782667-775252a0e5b0', '1783830778086-ebbf12007598', '1633526543814-9718c8922b7a', '1707167144619-a574a217136d']
     };
 
-    // 編集部ピック（サンプル記事。調査の数値は架空のもの）
-    // stat：結論の大きな数字／oneLine：ひと言で／points：3行要約（k＝キーワード）／for：関係ありそうな人
-    // body：本文の小見出しと段落／chart：数字でチェック（hl＝強調する行）／voices：読者の声／terms：用語メモ／todo：アクションのチェックリスト
+    // 編集部ピック（調査の数値・読者の声はサンプル）
     const PICKS = [
       { id: 'c1', cat: 'money', minutes: 3,
         title: '【2026年最新】20代のNISA平均積立額が過去最高に。みんな月いくら入れてる？',
@@ -217,7 +207,7 @@
           { k: '不安がきっかけ', t: '始めた理由の1位は「将来がなんとなく不安だから」' }
         ],
         for: ['投資はじめて', '新社会人'],
-        action: 'まずは月1,000円から設定して「投資してる自分」に慣れるのがおすすめ！', actionTime: '10分',
+        action: 'まずは月1,000円から設定して「投資してる自分」に慣れるのがおすすめ。', actionTime: '10分',
         body: [
           { h: '何が起きた？', p: 'サンプル調査では、20代の新NISA利用者の月平均積立額は2.8万円と過去最高になった。一方で、ちょうど真ん中の人の額（中央値）は1万円。一部の多く積み立てる人が平均を押し上げていて、多くの人は「少しずつ」続けている。' },
           { h: 'なぜ今？', p: '物価が上がり、預金だけではお金の価値が目減りするという意識が広がった。スマホだけで口座開設から積立設定まで終わる手軽さも追い風になっている。' },
@@ -409,8 +399,7 @@
         todo: ['次に炊く時、いつもより1合多く炊く', '1食分ずつラップに包んで冷凍する', '今週コンビニに寄る回数を決める'] }
     ];
 
-    // 自動取得（Worker / api/feed）が使えない時に表示する、取得済みの最新ニュース（各サイトの公開RSSより。日経は含まない）
-    // ※自動更新されないので、Workerを設定すれば常に最新に切り替わる
+    // 自動取得が使えない時に表示する、取得済みのニュース（各社公開RSSより。日経は含まない）
     const SNAPSHOT_AT = '11/30 18:45';
     const DEMO_TRENDS = [
       { cat: 'money', source: 'ITmedia NEWS', publishedAt: 'Mon, 30 Nov 2026 12:05:41 +0900', link: 'https://www.itmedia.co.jp/news/article/2611/30/2000003553/',
@@ -451,23 +440,19 @@
         title: '日本最大のアートフェア「ART FAIR TOKYO 21」の出展ギャラリーを発表。シグネチャーアーティストはリクリット・ティラヴァニに決定。', summary: '2027年3月11日から14日まで、東京国際フォーラムおよび東京ミッドタウン日比谷で開催。' }
     ].map((x, i) => Object.assign({ id: 's' + (i + 1) }, x));
 
-    // 相場の帯（サンプル値）
-    const TICKER = [['TOPIX', '2,712.35', '-18.40'], ['NYダウ', '43,870.35', '+122.41'], ['ドル/円', '148.62', '+0.35']];
-
     // ================= 保存（localStorage） =================
-    // 送信先をDBに差し替えやすいよう、記録はすべて track() を通す
     const store = {
       get(k, d) { try { const v = localStorage.getItem('nexta:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
       set(k, v) { try { localStorage.setItem('nexta:' + k, JSON.stringify(v)); } catch (e) { /* 保存できない環境では無視 */ } }
     };
     let liked = store.get('liked', {});   // { [id]: { ts, cat, title, link } }
-    let events = store.get('events', []); // [{ type, id, cat, title, ts }]
+    let events = store.get('events', []); // [{ type, id, cat, title, value, ts }]
     let done = store.get('done', {});     // やってみようリストのチェック { 'c1:0': true }
 
-    // ================= 集計（同意した人だけ、匿名で送信） =================
-    const CFG = Object.assign({ ga4Id: '', supabaseUrl: '', supabaseAnonKey: '', poll: null }, window.NEXTA_CONFIG || {});
+    // ================= 集計（許可した人だけ、匿名で送信） =================
+    const CFG = Object.assign({ feedUrl: '', ga4Id: '', supabaseUrl: '', supabaseAnonKey: '', poll: null }, window.NEXTA_CONFIG || {});
     const remoteEnabled = !!(CFG.ga4Id || (CFG.supabaseUrl && CFG.supabaseAnonKey));
-    let consent = store.get('consent', null); // 'yes' | 'no' | null（未回答）
+    let consent = store.get('consent', null); // 'yes' | 'no' | null
     function anonId() {
       let id = store.get('anonId', null);
       if (!id) {
@@ -498,28 +483,18 @@
     function sendRemote(ev) {
       if (consent !== 'yes') return;
       if (CFG.ga4Id && window.gtag) {
-        window.gtag('event', 'nexta_' + ev.type, {
-          article_id: ev.id, category: ev.cat, article_title: String(ev.title || '').slice(0, 100), answer: ev.value || undefined
-        });
+        window.gtag('event', 'nexta_' + ev.type, { article_id: ev.id, category: ev.cat, article_title: String(ev.title || '').slice(0, 100), answer: ev.value || undefined });
       }
       if (CFG.supabaseUrl && CFG.supabaseAnonKey) {
         fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/events', {
           method: 'POST',
           keepalive: true,
-          headers: {
-            apikey: CFG.supabaseAnonKey,
-            Authorization: 'Bearer ' + CFG.supabaseAnonKey,
-            'Content-Type': 'application/json',
-            Prefer: 'return=minimal'
-          },
-          body: JSON.stringify({
-            anon_id: anonId(), type: ev.type, article_id: ev.id, category: ev.cat,
-            title: String(ev.title || '').slice(0, 200), value: ev.value || null
-          })
+          headers: { apikey: CFG.supabaseAnonKey, Authorization: 'Bearer ' + CFG.supabaseAnonKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({ anon_id: anonId(), type: ev.type, article_id: ev.id, category: ev.cat, title: String(ev.title || '').slice(0, 200), value: ev.value || null })
         }).catch(() => { /* 送れなくてもアプリは止めない */ });
       }
     }
-    // 記録はすべてここを通す（端末に保存＋同意があれば匿名で送信）
+    // 記録はすべてここを通す（端末に保存＋許可があれば匿名で送信）
     function track(type, item, value) {
       const ev = { type, id: item.id, cat: item.cat, title: item.title, value: value || null, ts: new Date().toISOString() };
       events.push(ev);
@@ -531,8 +506,7 @@
       consent = v;
       store.set('consent', v);
       $('consentBanner').classList.add('hidden');
-      if (v === 'yes') { loadGA(); toast('ご協力ありがとうございます！'); }
-      else { clearGACookies(); toast('データは送信しません'); }
+      if (v === 'yes') loadGA(); else clearGACookies();
     }
 
     // ================= 状態 =================
@@ -551,18 +525,17 @@
     const isPick = (item) => Array.isArray(item.points);
     const allItems = () => PICKS.concat(live);
     const findItem = (id) => allItems().find((i) => i.id === id);
+    const pad2 = (n) => String(n).padStart(2, '0');
     function hashNum(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
     function photoId(item) {
       if (PHOTO[item.id]) return PHOTO[item.id];
       const pool = CAT_PHOTOS[item.cat] || CAT_PHOTOS.other;
       return pool[hashNum(item.id) % pool.length];
     }
-    // 写真（読み込めない時はカテゴリー色＋絵文字に切り替え）
     function photo(item, cls, w) {
-      const c = catOf(item.cat);
-      return `<div class="photo relative overflow-hidden ${cls}" style="--ph:${c.ph}">
-        <span class="absolute inset-0 grid place-items-center text-2xl" aria-hidden="true">${c.emoji}</span>
-        <img src="https://images.unsplash.com/photo-${photoId(item)}?w=${w}&q=70&auto=format&fit=crop" alt="" loading="lazy"
+      return `<div class="relative overflow-hidden bg-black/[.06] ${cls}">
+        <span class="absolute inset-0 grid place-items-center label text-ink/25" aria-hidden="true">${catOf(item.cat).en}</span>
+        <img src="https://images.unsplash.com/photo-${photoId(item)}?w=${w}&q=72&auto=format&fit=crop" alt="" loading="lazy"
           class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
       </div>`;
     }
@@ -583,7 +556,7 @@
     }
     function audioLen(item) {
       const s = Math.max(5, Math.round(speechText(item).join('').length / 7));
-      return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+      return Math.floor(s / 60) + ':' + pad2(s % 60);
     }
     let toastTimer = null;
     function toast(msg) {
@@ -591,245 +564,233 @@
       t.textContent = msg;
       t.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.add('hidden'), 2200);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2000);
     }
 
     // ================= 部品 =================
-    const iconBtn = (attr, label, inner, on) =>
-      `<button ${attr} aria-label="${label}" aria-pressed="${!!on}" class="w-8 h-8 grid place-items-center rounded-full text-[15px] ${on ? 'bg-blue-50' : 'hover:bg-gray-100'}">${inner}</button>`;
+    function kicker(item, prefix) {
+      const c = catOf(item.cat);
+      return `<p class="label text-verm">${prefix ? prefix + '　' : ''}${c.en}<span class="text-ink/40 tracking-normal font-bold ml-2">${c.label}</span></p>`;
+    }
+    function metaText(item) {
+      return isPick(item) ? item.minutes + ' min read' : [item.source, ago(item.publishedAt)].filter(Boolean).join(' · ');
+    }
 
+    // 一覧用の小さな操作ボタン（アイコンのみ）
     function miniActions(item) {
       const playing = speakingId === item.id;
-      return `<span class="ml-auto flex items-center -mr-1.5">
-        ${iconBtn(`data-speak="${esc(item.id)}"`, playing ? '読み上げを停止' : '聴くPodcast', playing ? '<span class="eq text-navy"><span></span><span></span><span></span></span>' : '🎧', playing)}
-        ${iconBtn(`data-like="${esc(item.id)}"`, liked[item.id] ? '気になるを解除' : '気になる', liked[item.id] ? '❤️' : '🤍', false)}
-        ${iconBtn(`data-share="${esc(item.id)}"`, 'シェアする（URLコピー）', '🔗', false)}
+      const isLiked = !!liked[item.id];
+      const btn = (attr, label, inner, cls) => `<button ${attr} aria-label="${label}" class="w-8 h-8 grid place-items-center ${cls}">${inner}</button>`;
+      return `<span class="ml-auto flex items-center -mr-2">
+        ${btn(`data-speak="${esc(item.id)}" aria-pressed="${playing}"`, playing ? '読み上げを停止' : '聴く', playing ? '<span class="eq text-verm"><span></span><span></span><span></span></span>' : ICON.listen(), 'text-ink/60')}
+        ${btn(`data-like="${esc(item.id)}" aria-pressed="${isLiked}"`, isLiked ? '気になるを解除' : '気になる', ICON.heart(isLiked), isLiked ? 'text-verm' : 'text-ink/60')}
+        ${btn(`data-share="${esc(item.id)}"`, 'シェア', ICON.share(), 'text-ink/60')}
       </span>`;
     }
 
+    // 記事・特集用の操作ボタン（文字＋アイコン）
     function fullActions(item) {
       const playing = speakingId === item.id;
       const isLiked = !!liked[item.id];
-      return `<div class="flex flex-wrap items-center gap-2 mt-4">
-        <button data-speak="${esc(item.id)}" aria-pressed="${playing}"
-          class="flex items-center gap-2 h-10 px-4 rounded-full text-xs font-bold ${playing ? 'bg-navy text-white' : 'border border-gray-300 text-navy'}">
-          ${playing ? '<span class="eq" aria-hidden="true"><span></span><span></span><span></span></span> 停止する' : `🎧 聴くPodcast (${audioLen(item)})`}
+      return `<div class="mt-6 grid grid-cols-3 border border-ink">
+        <button data-speak="${esc(item.id)}" aria-pressed="${playing}" class="h-11 flex items-center justify-center gap-1.5 text-[12.5px] font-bold ${playing ? 'bg-ink text-paper' : ''}">
+          ${playing ? ICON.stop('w-4 h-4') + '停止' : ICON.listen('w-4 h-4') + '聴く <span class="font-normal text-ink/50 tabular-nums">' + audioLen(item) + '</span>'}
         </button>
-        <button data-like="${esc(item.id)}" aria-pressed="${isLiked}"
-          class="h-10 px-4 rounded-full text-xs font-bold ${isLiked ? 'bg-pink-50 text-pink-600 border border-pink-200' : 'border border-gray-300 text-gray-600'}">
-          ${isLiked ? '❤️ 興味あり！' : '🤍 気になる'}
+        <button data-like="${esc(item.id)}" aria-pressed="${isLiked}" class="h-11 flex items-center justify-center gap-1.5 text-[12.5px] font-bold border-x border-ink ${isLiked ? 'text-verm' : ''}">
+          ${ICON.heart(isLiked, 'w-4 h-4')}${isLiked ? '興味あり' : '気になる'}
         </button>
-        <button data-share="${esc(item.id)}" class="h-10 px-4 rounded-full text-xs font-bold border border-gray-300 text-gray-600">🔗 シェア</button>
+        <button data-share="${esc(item.id)}" class="h-11 flex items-center justify-center gap-1.5 text-[12.5px] font-bold">${ICON.share('w-4 h-4')}シェア</button>
       </div>`;
     }
 
-    // 結論カード：大きな数字＋ひと言＋キーワード付き3行要約＋「こんな人に関係あり」
-    function summaryBoxes(item) {
+    // 結論ブロック：大きな数字＋ひと言＋01〜03＋For
+    function conclusion(item) {
       return `
-        <section class="mt-3 rounded-lg border border-slate-200 overflow-hidden" aria-label="結論">
-          <div class="bg-navy text-white px-3 h-9 flex items-center justify-between">
-            <p class="text-xs font-black tracking-wide">💡 3行でわかる結論</p>
-            <p class="text-[10px] opacity-80">約20秒で読める</p>
+        <section class="mt-10 pt-4 border-t-2 border-ink" aria-label="結論">
+          <div class="flex items-baseline justify-between">
+            <p class="label">THE POINT</p>
+            <p class="text-[11px] text-ink/50">3行でわかる結論</p>
           </div>
-          <div class="bg-white px-3 pt-3 pb-3.5">
-            <div class="flex items-center gap-3">
-              <p class="shrink-0 font-black text-navy leading-none tabular-nums"><span class="text-[40px] tracking-tight">${esc(item.stat.num)}</span><span class="text-base ml-0.5">${esc(item.stat.unit)}</span></p>
-              <p class="min-w-0 text-[11px] text-gray-500 leading-snug border-l border-slate-200 pl-3">${esc(item.stat.label)}<br><span class="text-gray-400">（サンプル）</span></p>
-            </div>
-            <p class="mt-3 text-[16px] font-black leading-snug break-words">${esc(item.oneLine)}</p>
-            <ol class="mt-2.5 divide-y divide-slate-100">
-              ${item.points.map((p, i) => `
-                <li class="flex gap-2.5 py-2">
-                  <span class="shrink-0 w-6 h-6 rounded-full bg-navy text-white text-xs font-black grid place-items-center tabular-nums">${i + 1}</span>
-                  <p class="min-w-0 text-[13.5px] leading-relaxed break-words"><b class="text-navy">${esc(p.k)}</b><span class="text-gray-400 mx-1">｜</span>${esc(p.t)}</p>
-                </li>`).join('')}
-            </ol>
-            <div class="mt-2 flex flex-wrap items-center gap-1.5">
-              <span class="text-[11px] font-bold text-gray-500">こんな人に関係あり</span>
-              ${item.for.map((f) => `<span class="text-[11px] font-bold text-navy bg-slate-100 rounded-full px-2 py-0.5">#${esc(f)}</span>`).join('')}
-            </div>
+          <div class="mt-5 flex items-end gap-4">
+            <p class="font-serif font-extrabold text-verm leading-none tabular-nums"><span class="text-[64px] tracking-tight">${esc(item.stat.num)}</span><span class="text-[22px] ml-1">${esc(item.stat.unit)}</span></p>
+            <p class="pb-1.5 text-[11.5px] leading-snug text-ink/55">${esc(item.stat.label)}</p>
           </div>
+          <p class="mt-6 font-serif text-[21px] leading-[1.5] font-extrabold">${esc(item.oneLine)}</p>
+          <ol class="mt-5 border-t border-black/15">
+            ${item.points.map((p, i) => `
+              <li class="grid grid-cols-[2.5rem_1fr] gap-1 py-3.5 border-b border-black/15">
+                <span class="font-serif text-verm text-[17px] font-extrabold tabular-nums leading-snug">${pad2(i + 1)}</span>
+                <p class="min-w-0"><b class="text-[15px]">${esc(p.k)}</b><span class="block mt-0.5 text-[14px] leading-relaxed text-ink/65">${esc(p.t)}</span></p>
+              </li>`).join('')}
+          </ol>
+          <p class="mt-3 text-[11.5px] text-ink/55">For　${item.for.map((f) => '#' + esc(f)).join('　')}</p>
         </section>
-        <section class="mt-2 rounded-lg bg-amber-50 border border-amber-200 px-3 py-2.5" aria-label="今日からのアクション">
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <p class="text-xs font-black text-amber-800">👉 今日からのアクション</p>
-            <span class="shrink-0 text-[10px] font-bold text-amber-800 bg-amber-100 rounded-full px-2 py-0.5">⏱ ${esc(item.actionTime)}</span>
+        <section class="mt-6 bg-ink text-paper px-5 py-5" aria-label="今日からのアクション">
+          <div class="flex items-baseline justify-between">
+            <p class="label text-paper/55">TODAY'S ACTION</p>
+            <p class="text-[11px] text-paper/55">所要 ${esc(item.actionTime)}</p>
           </div>
-          <p class="text-[14px] font-bold leading-relaxed break-words">${esc(item.action)}</p>
+          <p class="mt-3 font-serif text-[17px] leading-[1.7] font-semibold">${esc(item.action)}</p>
         </section>`;
     }
 
-    // 記事本文（詳細画面用）：リード・小見出し・数字でチェック・読者の声・用語メモ・チェックリスト
+    // 新NISAのしくみ（2024年開始の制度に基づく）
+    function nisaExplainer() {
+      const row = (label, a, b) => `
+        <div class="grid grid-cols-[4.75rem_1fr_1fr] border-t border-black/15">
+          <div class="py-2.5 pr-2 text-[11px] font-bold text-ink/50">${label}</div>
+          <div class="py-2.5 px-2 text-[13px] leading-snug border-l border-black/15">${a}</div>
+          <div class="py-2.5 px-2 text-[13px] leading-snug border-l border-black/15">${b}</div>
+        </div>`;
+      return `
+        <section id="nisa-guide" class="mt-12 pt-4 border-t-2 border-ink scroll-mt-14" aria-label="新NISAのしくみ">
+          <p class="label">GUIDE</p>
+          <h3 class="mt-1 font-serif text-[21px] font-extrabold">新NISAのしくみを1分で</h3>
+          <p class="mt-3 text-[15px] leading-[1.9]">NISAは、投資で得た<b>利益に税金（約20%）がかからない</b>口座。2つの「枠」があり、<b>両方同時に使える</b>。</p>
+          <div class="mt-5 border-b border-black/15">
+            <div class="grid grid-cols-[4.75rem_1fr_1fr]">
+              <div></div>
+              <p class="pb-2 px-2 font-serif text-[14px] font-extrabold border-l border-black/15">つみたて投資枠</p>
+              <p class="pb-2 px-2 font-serif text-[14px] font-extrabold border-l border-black/15 text-verm">成長投資枠</p>
+            </div>
+            ${row('1年の上限', '<span class="font-serif text-[22px] font-extrabold tabular-nums">120</span>万円', '<span class="font-serif text-[22px] font-extrabold tabular-nums text-verm">240</span>万円')}
+            ${row('買えるもの', '長期の積立向けに国が条件を決めた<b>投資信託</b>', '<b>国内株・海外株</b>、ETF、投資信託など')}
+            ${row('買い方', '<b>積立のみ</b>', '積立も<b>まとめ買い</b>もOK')}
+            ${row('向く人', 'コツコツ派', '応援したい会社の株を買いたい人')}
+          </div>
+          <p class="mt-6 text-[13px] font-bold">一生で使える非課税枠は <span class="font-serif text-[22px] font-extrabold text-verm tabular-nums">1,800</span> 万円</p>
+          <div class="mt-2 flex h-7 text-[10.5px] font-bold" role="img" aria-label="生涯の非課税枠1800万円のうち、成長投資枠で使えるのは1200万円まで">
+            <span class="bg-verm text-paper grid place-items-center" style="width:66.67%">成長投資枠は1,200万円まで</span>
+            <span class="bg-ink text-paper grid place-items-center" style="width:33.33%">残りは積立で</span>
+          </div>
+          <p class="mt-2 text-[12px] leading-relaxed text-ink/60">つみたて投資枠だけで1,800万円を使い切ることもできる。</p>
+          <ul class="mt-5 border-t border-black/15 text-[14px] leading-relaxed">
+            <li class="py-2.5 border-b border-black/15">非課税で持っていられる期間は<b>無期限</b></li>
+            <li class="py-2.5 border-b border-black/15">売ったら、使っていた枠（買った時の金額分）が<b>翌年に復活</b></li>
+            <li class="py-2.5 border-b border-black/15">日本に住む<b>18歳以上</b>が対象。口座は<b>1人1つ</b></li>
+          </ul>
+          <div class="mt-5 pl-4 border-l-2 border-verm">
+            <p class="label text-verm">FOR EXAMPLE</p>
+            <p class="mt-1.5 text-[14px] leading-[1.85]">月3万円の積立なら1年で36万円。1,800万円の枠を埋めるには<b>50年</b>かかる計算。20代のふつうの積立なら、<b>枠を気にせず使える</b>。</p>
+          </div>
+          <p class="mt-4 text-[11px] text-ink/45">制度の詳細は金融庁のNISA特設サイトで確認を。投資は元本保証ではありません。</p>
+        </section>`;
+    }
+
     function chartBlock(chart) {
       const max = Math.max(...chart.rows.map((r) => r[1]));
       return `
-        <section class="mt-6">
-          <h3 class="pl-2.5 border-l-4 border-navy text-[15px] font-black leading-tight">📊 数字でチェック</h3>
-          <p class="mt-2 text-xs font-bold text-gray-600">${esc(chart.title)}</p>
-          <div class="mt-2 space-y-2">
+        <section class="mt-12 pt-4 border-t-2 border-ink">
+          <p class="label">IN NUMBERS</p>
+          <h3 class="mt-1 font-serif text-[18px] font-extrabold">${esc(chart.title)}</h3>
+          <div class="mt-4 space-y-3">
             ${chart.rows.map(([label, v], i) => {
               const hl = chart.hl === i;
-              return `<div class="grid grid-cols-[8.5rem_1fr_3.2rem] items-center gap-2 text-xs">
-                <span class="truncate ${hl ? 'font-black text-gray-900' : 'text-gray-600'}">${esc(label)}</span>
-                <span class="h-4 bg-slate-100 rounded-sm overflow-hidden"><span class="block h-full ${hl ? 'bg-amber-500' : 'bg-navy'}" style="width:${(v / max) * 100}%"></span></span>
-                <span class="text-right tabular-nums ${hl ? 'font-black' : 'font-bold text-gray-700'}">${v.toLocaleString('ja-JP')}${esc(chart.unit)}</span>
+              return `<div>
+                <div class="flex items-baseline justify-between text-[12.5px]"><span class="${hl ? 'font-bold' : 'text-ink/70'}">${esc(label)}</span><span class="font-serif tabular-nums ${hl ? 'text-verm font-extrabold text-[15px]' : 'font-semibold'}">${v.toLocaleString('ja-JP')}${esc(chart.unit)}</span></div>
+                <div class="mt-1 h-[6px] bg-black/[.07]"><div class="h-full ${hl ? 'bg-verm' : 'bg-ink'}" style="width:${(v / max) * 100}%"></div></div>
               </div>`;
             }).join('')}
           </div>
-          <p class="mt-1.5 text-[10px] text-gray-400">※サンプルデータ</p>
-        </section>`;
-    }
-    // 新NISAのしくみ解説（制度の内容は2024年開始の新NISAに基づく）
-    function nisaExplainer() {
-      const row = (label, a, b) => `
-        <div class="grid grid-cols-[4.5rem_1fr_1fr] border-t border-slate-200">
-          <div class="px-2 py-2 text-[11px] font-bold text-gray-500 bg-slate-50">${label}</div>
-          <div class="px-2 py-2 text-[12.5px] leading-snug border-l border-slate-200">${a}</div>
-          <div class="px-2 py-2 text-[12.5px] leading-snug border-l border-slate-200">${b}</div>
-        </div>`;
-      return `
-        <section id="nisa-guide" class="mt-6 rounded-lg border border-slate-200 overflow-hidden" aria-label="新NISAのしくみ">
-          <div class="bg-emerald-700 text-white px-3 h-9 flex items-center justify-between">
-            <p class="text-xs font-black">🔰 新NISAのしくみを1分で</p>
-            <p class="text-[10px] opacity-85">2024年〜の制度</p>
-          </div>
-          <div class="px-3 pt-3">
-            <p class="text-[13.5px] leading-relaxed">NISAは、投資で得た<b>利益に税金（約20%）がかからない</b>口座。2つの「枠」があって、<b>両方同時に使える</b>。</p>
-          </div>
-          <div class="mx-3 mt-3 rounded-md border border-slate-200 overflow-hidden">
-            <div class="grid grid-cols-[4.5rem_1fr_1fr] text-center">
-              <div class="bg-slate-50"></div>
-              <div class="py-2 bg-emerald-50 border-l border-slate-200"><p class="text-[12px] font-black text-emerald-800">つみたて投資枠</p></div>
-              <div class="py-2 bg-blue-50 border-l border-slate-200"><p class="text-[12px] font-black text-blue-800">成長投資枠</p></div>
-            </div>
-            ${row('1年の上限', '<b class="text-[15px] tabular-nums">120</b>万円', '<b class="text-[15px] tabular-nums">240</b>万円')}
-            ${row('買えるもの', '長期の積立向けに国が条件を決めた<b>投資信託</b>', '<b>国内株・海外株</b>、ETF、投資信託など')}
-            ${row('買い方', '<b>積立のみ</b>（毎月○円など）', '積立も、<b>好きな時にまとめ買い</b>もOK')}
-            ${row('向いている人', 'コツコツ・ほったらかし派', '応援したい会社の株を買いたい人')}
-          </div>
-          <div class="px-3 mt-3">
-            <p class="text-[12px] font-black">一生で使える非課税枠は<span class="text-emerald-700 text-[15px] tabular-nums"> 1,800</span>万円まで</p>
-            <div class="mt-1.5 h-5 rounded-sm overflow-hidden flex text-[10px] font-bold text-white" role="img" aria-label="生涯の非課税枠1800万円のうち、成長投資枠で使えるのは1200万円まで">
-              <span class="bg-blue-600 grid place-items-center" style="width:66.67%">成長投資枠は1,200万円まで</span>
-              <span class="bg-emerald-500 grid place-items-center" style="width:33.33%">残りは積立で</span>
-            </div>
-            <p class="mt-1 text-[11px] text-gray-500 leading-relaxed">つみたて投資枠だけで1,800万円を使い切ることもできる。成長投資枠で使えるのは、そのうち1,200万円まで。</p>
-          </div>
-          <ul class="px-3 mt-3 space-y-1.5 text-[13px] leading-relaxed">
-            <li class="flex gap-2"><span class="shrink-0">⏳</span><span>非課税で持っていられる期間は<b>無期限</b>。</span></li>
-            <li class="flex gap-2"><span class="shrink-0">🔁</span><span>売ったら、使っていた枠（買った時の金額分）が<b>翌年に復活</b>する。</span></li>
-            <li class="flex gap-2"><span class="shrink-0">👤</span><span>日本に住む<b>18歳以上</b>が対象。口座は<b>1人1つ</b>。</span></li>
-          </ul>
-          <div class="m-3 rounded-md bg-amber-50 border border-amber-200 px-3 py-2.5">
-            <p class="text-[11px] font-black text-amber-800">💡 たとえば…</p>
-            <p class="mt-0.5 text-[13px] leading-relaxed">月3万円を積み立てると、1年で36万円。1,800万円の枠を埋めるには<b>50年</b>かかる計算。つまり、20代のふつうの積立なら<b>枠を気にせず使える</b>。</p>
-          </div>
-          <p class="px-3 pb-3 text-[10px] text-gray-400 leading-relaxed">※制度の詳細は金融庁のNISA特設サイトなどで確認を。投資は元本保証ではありません。</p>
         </section>`;
     }
 
     function articleBody(item) {
+      const doneCount = item.todo.filter((_, i) => done[item.id + ':' + i]).length;
       return `
-        <p class="mt-4 text-[15px] leading-[1.9] text-gray-800 break-words">${esc(item.lead)}</p>
-        ${summaryBoxes(item)}
+        ${conclusion(item)}
         ${item.explainer === 'nisa' ? nisaExplainer() : ''}
-        ${item.body.map((b) => `
-          <section class="mt-6">
-            <h3 class="pl-2.5 border-l-4 border-navy text-[15px] font-black leading-tight">${esc(b.h)}</h3>
-            <p class="mt-2 text-[15px] leading-[1.9] text-gray-800 break-words">${esc(b.p)}</p>
+        ${item.body.map((b, i) => `
+          <section class="mt-12">
+            <p class="label text-verm">${pad2(i + 1)}</p>
+            <h3 class="mt-1 font-serif text-[20px] font-extrabold leading-snug">${esc(b.h)}</h3>
+            <p class="mt-3 text-[15.5px] leading-[2] text-ink/85">${esc(b.p)}</p>
           </section>`).join('')}
         ${chartBlock(item.chart)}
-        <section class="mt-6">
-          <h3 class="pl-2.5 border-l-4 border-navy text-[15px] font-black leading-tight">💬 みんなのリアル</h3>
-          <div class="mt-2 space-y-2">
+        <section class="mt-12 pt-4 border-t-2 border-ink">
+          <p class="label">VOICES</p>
+          <div class="mt-4 space-y-6">
             ${item.voices.map((v) => `
-              <figure class="rounded-lg bg-slate-50 px-3 py-2.5">
-                <blockquote class="text-[14px] leading-relaxed break-words">「${esc(v.t)}」</blockquote>
-                <figcaption class="mt-1 text-[11px] text-gray-500">— ${esc(v.who)}（サンプル）</figcaption>
+              <figure class="pl-4 border-l-2 border-verm">
+                <blockquote class="font-serif text-[17px] leading-[1.75] font-semibold">${esc(v.t)}</blockquote>
+                <figcaption class="mt-2 text-[11.5px] text-ink/50">— ${esc(v.who)}</figcaption>
               </figure>`).join('')}
           </div>
         </section>
-        <section class="mt-6">
-          <h3 class="pl-2.5 border-l-4 border-navy text-[15px] font-black leading-tight">📝 用語メモ</h3>
-          <dl class="mt-2 divide-y divide-slate-100 border-y border-slate-100">
-            ${item.terms.map(([t, d]) => `<div class="py-2"><dt class="text-[13px] font-black">${esc(t)}</dt><dd class="text-[13px] text-gray-600 leading-relaxed">${esc(d)}</dd></div>`).join('')}
+        <section class="mt-12 pt-4 border-t-2 border-ink">
+          <p class="label">GLOSSARY</p>
+          <dl class="mt-3 border-t border-black/15">
+            ${item.terms.map(([t, d]) => `<div class="py-3 border-b border-black/15"><dt class="font-serif text-[15px] font-extrabold">${esc(t)}</dt><dd class="mt-0.5 text-[13.5px] leading-relaxed text-ink/65">${esc(d)}</dd></div>`).join('')}
           </dl>
         </section>
-        <section class="mt-6 rounded-lg border-2 border-amber-300 px-3 py-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-[15px] font-black">✅ やってみようリスト</h3>
-            <span class="text-[11px] font-bold text-amber-800 tabular-nums">${item.todo.filter((_, i) => done[item.id + ':' + i]).length} / ${item.todo.length}</span>
+        <section class="mt-12 pt-4 border-t-2 border-ink">
+          <div class="flex items-baseline justify-between">
+            <p class="label">TO DO</p>
+            <p class="font-serif text-[15px] font-extrabold tabular-nums">${doneCount}<span class="text-ink/40"> / ${item.todo.length}</span></p>
           </div>
-          <ul class="mt-2 space-y-1">
+          <ul class="mt-3 border-t border-black/15">
             ${item.todo.map((t, i) => {
               const on = !!done[item.id + ':' + i];
-              return `<li><button data-todo="${esc(item.id)}:${i}" aria-pressed="${on}" class="w-full flex items-start gap-2.5 py-1.5 text-left">
-                <span class="shrink-0 mt-0.5 w-5 h-5 rounded border-2 grid place-items-center text-[12px] font-black ${on ? 'bg-amber-500 border-amber-500 text-white' : 'border-gray-300 text-transparent'}">✓</span>
-                <span class="text-[14px] leading-relaxed ${on ? 'line-through text-gray-400' : ''}">${esc(t)}</span>
+              return `<li class="border-b border-black/15"><button data-todo="${esc(item.id)}:${i}" aria-pressed="${on}" class="w-full flex items-start gap-3 py-3.5 text-left">
+                <span class="shrink-0 mt-0.5 w-[18px] h-[18px] border border-ink grid place-items-center ${on ? 'bg-ink text-paper' : 'text-transparent'}">${ICON.check()}</span>
+                <span class="text-[14.5px] leading-relaxed ${on ? 'line-through text-ink/40' : ''}">${esc(t)}</span>
               </button></li>`;
             }).join('')}
           </ul>
         </section>`;
     }
 
-    function metaLine(item) {
-      const c = catOf(item.cat);
-      const when = isPick(item) ? item.minutes + '分で読める' :[item.source, ago(item.publishedAt)].filter(Boolean).join('・');
-      return `<span class="font-bold ${c.text} shrink-0">${c.label}</span><span class="truncate">${esc(when)}</span>`;
-    }
-
     // ================= 描画 =================
+    function renderDateline() {
+      const d = new Date();
+      const wd = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][d.getDay()];
+      $('dateline').textContent = `${d.getFullYear()}.${pad2(d.getMonth() + 1)}.${pad2(d.getDate())} ${wd}`;
+    }
     function renderTabs() {
       $('tabs').innerHTML = CATEGORIES.map((c) =>
         `<button role="tab" aria-selected="${c.key === activeCat}" data-cat="${c.key}"
-          class="tab shrink-0 h-10 px-3 text-sm font-bold whitespace-nowrap text-gray-500 border-b-[3px] border-transparent">${c.label}</button>`).join('');
-    }
-    function renderTicker() {
-      $('ticker').innerHTML = TICKER.map(([n, v, ch]) =>
-        `<span class="flex gap-1.5"><span class="text-gray-600">${n}</span><b>${v}</b><b class="${ch[0] === '-' ? 'text-emerald-600' : 'text-red-600'}">${ch}</b></span>`).join('') +
-        '<span class="text-[10px] text-gray-400">サンプル</span>';
+          class="tab shrink-0 h-11 px-2.5 mx-0.5 text-[13px] font-bold whitespace-nowrap text-ink/40 border-b-2 border-transparent">${c.label}</button>`).join('');
     }
 
+    // 特集（表紙）レイアウト
     function leadCard(item) {
-      const c = catOf(item.cat);
-      return `<article class="border-b border-gray-200 pb-5">
-        <button data-open="${esc(item.id)}" class="block w-full text-left" aria-label="${esc(item.title)}">
-          ${photo(item, 'w-full aspect-[16/9]', 900)}
-        </button>
-        <div class="px-4 pt-3">
-          <div class="flex items-center gap-2 text-[11px] text-gray-500 mb-1"><span class="font-bold ${c.text}">${c.label}</span><span>${item.minutes}分で読める</span><span class="ml-auto text-gray-400">写真はイメージ</span></div>
-          <button data-open="${esc(item.id)}" class="block text-left"><h2 class="text-[20px] font-black leading-snug break-words">${esc(item.title)}</h2></button>
-          <p class="mt-2 text-[13.5px] leading-relaxed text-gray-600 break-words">${esc(item.lead)}</p>
-          ${summaryBoxes(item)}
-          ${item.explainer === 'nisa' ? `<button data-open="${esc(item.id)}" data-jump="nisa-guide" class="mt-2 w-full flex items-center gap-3 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-left">
-            <span class="text-xl" aria-hidden="true">🔰</span>
-            <span class="min-w-0 flex-1"><b class="block text-[13px] text-emerald-800">新NISAのしくみを1分で</b><span class="block text-[11px] text-gray-600">年120万円＋240万円、生涯1,800万円って？</span></span>
-            <span class="text-emerald-700" aria-hidden="true">›</span>
+      return `<article>
+        <div class="px-5 pt-9">
+          ${kicker(item, "TODAY'S PICK")}
+          <button data-open="${esc(item.id)}" class="block text-left mt-4"><h2 class="font-serif text-[30px] leading-[1.38] font-extrabold tracking-tight">${esc(item.title)}</h2></button>
+          <p class="mt-5 text-[15px] leading-[1.95] text-ink/70">${esc(item.lead)}</p>
+          <p class="mt-4 text-[11px] text-ink/45">${metaText(item)}</p>
+        </div>
+        <button data-open="${esc(item.id)}" class="block w-full mt-7" aria-label="${esc(item.title)}">${photo(item, 'w-full aspect-[4/3]', 1000)}</button>
+        <div class="px-5 pb-10 border-b border-black/15">
+          ${conclusion(item)}
+          ${item.explainer === 'nisa' ? `<button data-open="${esc(item.id)}" data-jump="nisa-guide" class="mt-4 w-full flex items-center justify-between py-3.5 border-y border-black/15 text-left">
+            <span><span class="label text-verm">GUIDE</span><span class="block mt-0.5 font-serif text-[15px] font-extrabold">新NISAのしくみを1分で</span></span>${ICON.arrow()}
           </button>` : ''}
           ${fullActions(item)}
-          <button data-open="${esc(item.id)}" class="mt-3 w-full h-10 rounded-lg border border-gray-300 text-[13px] font-bold text-navy">続きを読む（本文・データ・みんなの声）›</button>
+          <button data-open="${esc(item.id)}" class="mt-4 w-full h-12 bg-ink text-paper flex items-center justify-center gap-2 text-[13px] font-bold">続きを読む ${ICON.arrow()}</button>
         </div>
       </article>`;
     }
 
-    function rowCard(item) {
-      return `<article class="grid grid-cols-[1fr_96px] gap-3 py-3.5 border-b border-gray-200">
+    // リスト（区切り線のみ）
+    function rowItem(item) {
+      return `<article class="py-5 border-b border-black/15 grid grid-cols-[1fr_84px] gap-4">
         <div class="min-w-0 flex flex-col">
-          <button data-open="${esc(item.id)}" class="text-left">
-            <h3 class="text-[15px] font-bold leading-snug line-clamp-3 break-words">${esc(item.title)}</h3>
-          </button>
-          <div class="mt-auto pt-1.5 flex items-center gap-2 text-[11px] text-gray-500 min-w-0">${metaLine(item)}${miniActions(item)}</div>
+          <p class="label text-verm">${catOf(item.cat).en}</p>
+          <button data-open="${esc(item.id)}" class="mt-1.5 text-left"><h3 class="font-serif text-[16.5px] leading-[1.55] font-extrabold line-clamp-3">${esc(item.title)}</h3></button>
+          <div class="mt-auto pt-2 flex items-center gap-2 text-[11px] text-ink/45 min-w-0"><span class="truncate">${esc(metaText(item))}</span>${miniActions(item)}</div>
         </div>
-        <button data-open="${esc(item.id)}" class="self-start" aria-label="${esc(item.title)}">${photo(item, 'w-24 h-[72px] rounded', 240)}</button>
+        <button data-open="${esc(item.id)}" class="self-start" aria-label="${esc(item.title)}">${photo(item, 'w-[84px] h-[84px]', 240)}</button>
       </article>`;
     }
 
     function skeleton() {
       return Array.from({ length: 3 }, () => `
-        <div class="grid grid-cols-[1fr_96px] gap-3 py-3.5 border-b border-gray-200 animate-pulse" aria-hidden="true">
-          <div><div class="h-4 w-full bg-gray-200 rounded mb-2"></div><div class="h-4 w-3/4 bg-gray-200 rounded mb-3"></div><div class="h-3 w-1/3 bg-gray-100 rounded"></div></div>
-          <div class="w-24 h-[72px] bg-gray-200 rounded"></div>
-        </div>`).join('') + '<p class="sr-only">読み込み中…</p>';
+        <div class="py-5 border-b border-black/15 grid grid-cols-[1fr_84px] gap-4 animate-pulse" aria-hidden="true">
+          <div><div class="h-2.5 w-14 bg-black/10 mb-3"></div><div class="h-4 w-full bg-black/10 mb-2"></div><div class="h-4 w-2/3 bg-black/10"></div></div>
+          <div class="w-[84px] h-[84px] bg-black/10"></div>
+        </div>`).join('') + '<p class="sr-only">読み込み中</p>';
     }
 
     const inCat = (item) => activeCat === 'all' || item.cat === activeCat;
@@ -837,57 +798,47 @@
     function renderHome() {
       const list = PICKS.filter(inCat);
       $('lead').innerHTML = list.length ? leadCard(list[0]) : '';
-      $('picks').innerHTML = list.slice(1).map(rowCard).join('') ||
-        (list.length ? '' : '<p class="text-center text-sm text-gray-400 py-6">このカテゴリーのピックはまだありません。</p>');
+      $('picks').innerHTML = list.slice(1).map(rowItem).join('') ||
+        (list.length ? '' : '<p class="py-8 text-[13px] text-ink/45">このカテゴリーの記事はまだありません。</p>');
       renderLive();
     }
 
     function renderLive() {
       const el = $('live');
-      if (liveState === 'loading') { el.innerHTML = skeleton(); $('liveUpdated').textContent = '読み込み中…'; return; }
+      if (liveState === 'loading') { el.innerHTML = skeleton(); $('liveUpdated').textContent = ''; return; }
       if (liveState === 'error') {
-        el.innerHTML = `
-          <div class="py-8 text-center">
-            <p class="text-2xl mb-1" aria-hidden="true">📡</p>
-            <p class="text-sm font-bold mb-1">最新トレンドを読み込めませんでした</p>
-            <p class="text-xs text-gray-500 mb-3">通信環境を確認して、もう一度お試しください。</p>
-            <button data-retry class="h-10 px-5 rounded-full bg-navy text-white text-sm font-bold">もう一度読み込む</button>
-          </div>`;
+        el.innerHTML = `<div class="py-10 text-center">
+          <p class="font-serif text-[16px] font-extrabold">読み込めませんでした</p>
+          <button data-retry class="mt-4 h-10 px-6 border border-ink text-[12.5px] font-bold">再読み込み</button>
+        </div>`;
         $('liveUpdated').textContent = '';
         return;
       }
       const list = live.filter(inCat);
-      el.innerHTML = list.map(rowCard).join('') ||
-        '<p class="text-center text-sm text-gray-400 py-6">このカテゴリーの最新記事は今ありません。</p>';
+      el.innerHTML = list.map(rowItem).join('') || '<p class="py-8 text-[13px] text-ink/45">このカテゴリーの新着は今ありません。</p>';
       const when = liveMeta.updatedAt ? new Date(liveMeta.updatedAt).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
-      const err = liveMeta.errors && liveMeta.errors.length ? `（${liveMeta.errors.join('・')} は取得できず）` : '';
-      $('liveUpdated').textContent = liveMeta.demo
-        ? SNAPSHOT_AT + ' 時点のニュース（自動更新は config.js の feedUrl を設定すると有効）'
-        : (when ? when + ' 更新' : '') + (liveMeta.offline ? '・オフライン表示' : '') + err;
+      $('liveUpdated').textContent = liveMeta.demo ? SNAPSHOT_AT + ' 時点' : (when ? when + ' 更新' : '') + (liveMeta.offline ? ' · オフライン' : '');
     }
 
-    // ================= 1問アンケート =================
     function renderPoll() {
       const el = $('poll');
       const p = CFG.poll;
       if (!p || !Array.isArray(p.options) || !p.options.length || activeCat !== 'all') { el.innerHTML = ''; return; }
       const answer = store.get('poll:' + p.id, null);
       el.innerHTML = `
-        <div class="mt-6 rounded-lg border border-slate-200 overflow-hidden">
-          <div class="bg-slate-50 px-3 py-2 flex items-center justify-between">
-            <p class="text-xs font-black text-navy">📮 1問アンケート</p>
-            <p class="text-[10px] text-gray-400">${answer ? '回答済み・変更できます' : '10秒で回答'}</p>
+        <div class="mt-12 pt-4 border-t-2 border-ink">
+          <p class="label text-verm">QUESTION</p>
+          <p class="mt-2 font-serif text-[21px] font-extrabold leading-snug">${esc(p.question)}</p>
+          <div class="mt-4 border-t border-black/15">
+            ${p.options.map((o) => {
+              const on = answer === o;
+              return `<button data-poll="${esc(o)}" aria-pressed="${on}" class="w-full flex items-center gap-3 py-3.5 border-b border-black/15 text-left">
+                <span class="shrink-0 w-[14px] h-[14px] border ${on ? 'bg-verm border-verm' : 'border-ink'}"></span>
+                <span class="text-[14.5px] ${on ? 'font-bold' : ''}">${esc(o)}</span>
+              </button>`;
+            }).join('')}
           </div>
-          <div class="px-3 py-3">
-            <p class="text-[15px] font-black leading-snug">${esc(p.question)}</p>
-            <div class="mt-2.5 flex flex-wrap gap-2">
-              ${p.options.map((o) => {
-                const on = answer === o;
-                return `<button data-poll="${esc(o)}" aria-pressed="${on}" class="h-9 px-3.5 rounded-full text-[13px] font-bold border ${on ? 'bg-navy border-navy text-white' : 'border-gray-300 text-gray-700'}">${on ? '✓ ' : ''}${esc(o)}</button>`;
-              }).join('')}
-            </div>
-            ${answer ? '<p class="mt-2 text-[11px] text-gray-500">回答ありがとう！ みんなの結果は、今後の記事で紹介します。</p>' : ''}
-          </div>
+          ${answer ? '<p class="mt-3 text-[12px] text-ink/50">回答ありがとう。結果は今後の記事で紹介します。</p>' : ''}
         </div>`;
     }
 
@@ -895,28 +846,30 @@
       const ids = Object.keys(liked).sort((a, b) => (liked[b].ts || '').localeCompare(liked[a].ts || ''));
       $('saved').innerHTML = ids.map((id) => {
         const item = findItem(id) || { id, cat: liked[id].cat, title: liked[id].title, link: liked[id].link, summary: '', source: '' };
-        return rowCard(item);
-      }).join('') || '<p class="text-center text-sm text-gray-400 py-10">記事の 🤍 を押すと、ここに並びます。</p>';
+        return rowItem(item);
+      }).join('') || '<p class="py-10 text-[13px] text-ink/45 leading-relaxed">記事のハートを押すと、ここに並びます。</p>';
     }
 
     function renderSheet() {
       if (!openId) return;
       const item = findItem(openId) || (liked[openId] && { id: openId, cat: liked[openId].cat, title: liked[openId].title, link: liked[openId].link, summary: '', source: '' });
       if (!item) return;
-      const c = catOf(item.cat);
       const link = safeUrl(item.link || '');
-      $('sheetCat').className = 'text-xs font-bold ' + c.text;
-      $('sheetCat').textContent = c.label;
+      $('sheetCat').textContent = catOf(item.cat).en;
       $('sheetBody').innerHTML = `
-        ${photo(item, 'w-full aspect-[16/9]', 900)}
-        <p class="px-4 pt-1 text-right text-[10px] text-gray-400">写真はイメージです（Unsplash）</p>
-        <article class="px-4">
-          <h2 id="sheetTitle" class="mt-2 text-[21px] font-black leading-snug break-words">${esc(item.title)}</h2>
-          <div class="mt-2 flex items-center gap-2 text-[11px] text-gray-500 min-w-0">${metaLine(item)}</div>
-          ${isPick(item) ? articleBody(item) : (item.summary ? `<p class="mt-3 text-[15px] leading-relaxed text-gray-700 break-words">${esc(item.summary)}</p>` : '')}
-          ${fullActions(item)}
-          ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer" class="mt-4 flex items-center justify-center h-11 rounded-lg bg-navy text-white text-sm font-bold">元記事を読む（${esc(item.source || '外部サイト')}）↗</a>` : ''}
-          ${isPick(item) ? '<p class="mt-4 text-[11px] text-gray-400">※サンプル記事です。調査の数値・読者の声は架空のものです。</p>' : ''}
+        <article>
+          <div class="px-5 pt-8">
+            ${kicker(item)}
+            <h2 id="sheetTitle" class="mt-4 font-serif text-[27px] leading-[1.42] font-extrabold tracking-tight">${esc(item.title)}</h2>
+            ${isPick(item) ? `<p class="mt-5 text-[15.5px] leading-[2] text-ink/75">${esc(item.lead)}</p>` : (item.summary ? `<p class="mt-5 text-[15.5px] leading-[2] text-ink/75">${esc(item.summary)}</p>` : '')}
+            <p class="mt-4 text-[11px] text-ink/45">${esc(metaText(item))}</p>
+          </div>
+          <div class="mt-7">${photo(item, 'w-full aspect-[4/3]', 1000)}</div>
+          <div class="px-5">
+            ${isPick(item) ? articleBody(item) : ''}
+            ${fullActions(item)}
+            ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer" class="mt-3 w-full h-12 bg-ink text-paper flex items-center justify-center gap-2 text-[13px] font-bold">元記事を読む（${esc(item.source || '外部サイト')}）${ICON.ext('w-4 h-4')}</a>` : ''}
+          </div>
         </article>`;
     }
 
@@ -924,11 +877,8 @@
       $('viewHome').classList.toggle('hidden', view === 'saved');
       $('viewSaved').classList.toggle('hidden', view !== 'saved');
       $('tabs').classList.toggle('hidden', view === 'saved');
-      $('ticker').classList.toggle('hidden', view === 'saved');
-      $('viewTitle').textContent = view === 'saved' ? '気になる' : 'トップ';
       document.querySelectorAll('[data-nav]').forEach((b) => {
-        const on = b.dataset.nav === view;
-        if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+        if (b.dataset.nav === view) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
       });
       if (view === 'saved') renderSaved(); else { renderHome(); renderPoll(); }
       renderSheet();
@@ -948,15 +898,13 @@
     async function loadLive() {
       liveState = 'loading';
       if (view !== 'saved') renderLive();
-      // 取得先：config.js の feedUrl（Cloudflare Worker）→ 無ければ同じサイトの api/feed
-      const feedUrl = (window.NEXTA_CONFIG && window.NEXTA_CONFIG.feedUrl) || '';
-      // feedUrl が無く、HTMLを直接開いた場合はAPIが無いのでサンプルを表示
+      const feedUrl = CFG.feedUrl || '';
       if (!feedUrl && !/^https?:$/.test(location.protocol)) { useDemo(); renderAll(); return; }
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 12000);
       try {
         const res = await fetch(feedUrl || 'api/feed', { signal: ctrl.signal, headers: { Accept: 'application/json' } });
-        if (res.status === 404) { useDemo(); return; } // APIを置いていないサーバー
+        if (res.status === 404) { useDemo(); return; }
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         if (!data || !Array.isArray(data.items)) throw new Error('bad data');
@@ -973,19 +921,18 @@
       }
     }
 
-    // ================= 音声読み上げ（window.speechSynthesis） =================
+    // ================= 音声読み上げ =================
     const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
     function jaVoice() {
       const voices = synth ? synth.getVoices() : [];
       return voices.find((v) => v.lang === 'ja-JP' && /Google|Kyoko|Nanami|Haruka|Otoya/i.test(v.name)) ||
              voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('ja')) || null;
     }
-    if (synth) synth.getVoices(); // 声の一覧を先に読み込ませる
-
+    if (synth) synth.getVoices();
     function speak(item) {
-      if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { toast('このブラウザは音声読み上げに対応していません'); return; }
+      if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { toast('このブラウザは読み上げに対応していません'); return; }
       stopSpeaking(false);
-      const parts = speechText(item); // 長文は途中で止まる端末があるため分割して読む
+      const parts = speechText(item);
       const voice = jaVoice();
       speakingId = item.id;
       parts.forEach((text, i) => {
@@ -1009,7 +956,7 @@
     // ================= 気になる・シェア =================
     function toggleLike(item) {
       if (liked[item.id]) { delete liked[item.id]; track('unlike', item); }
-      else { liked[item.id] = { ts: new Date().toISOString(), cat: item.cat, title: item.title, link: item.link || '' }; track('like', item); toast('「気になる」に追加しました'); }
+      else { liked[item.id] = { ts: new Date().toISOString(), cat: item.cat, title: item.title, link: item.link || '' }; track('like', item); toast('気になるに追加しました'); }
       store.set('liked', liked);
       renderAll();
     }
@@ -1021,108 +968,31 @@
       }
       try {
         await navigator.clipboard.writeText(url);
-        toast('URLをコピーしました');
+        toast('リンクをコピーしました');
       } catch (e) {
         const ta = document.createElement('textarea');
         ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
         document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); toast('URLをコピーしました'); } catch (err) { toast('コピーできませんでした'); }
+        try { document.execCommand('copy'); toast('リンクをコピーしました'); } catch (err) { toast('コピーできませんでした'); }
         ta.remove();
       }
     }
 
-    // ================= 記事詳細シート =================
+    // ================= 記事ページ =================
     function openSheet(id) {
       openId = id;
       renderSheet();
       $('sheet').classList.remove('hidden');
-      $('sheet').setAttribute('aria-hidden', 'false');
-      $('sheet').firstElementChild.scrollTop = 0;
+      $('sheet').scrollTop = 0;
       document.body.style.overflow = 'hidden';
     }
     function closeSheet() {
       openId = null;
       $('sheet').classList.add('hidden');
-      $('sheet').setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
     }
 
-    // ================= インサイト分析ビュー =================
-    function countBy(list, key) {
-      const out = {};
-      list.forEach((x) => { const k = x[key] || 'other'; out[k] = (out[k] || 0) + 1; });
-      return out;
-    }
-    function barBlock(title, counts) {
-      const cats = CATEGORIES.filter((c) => c.key !== 'all').concat(OTHER);
-      const max = Math.max(1, ...cats.map((c) => counts[c.key] || 0));
-      return `
-        <div class="bg-white rounded-xl border border-gray-200 p-4">
-          <h3 class="text-sm font-black mb-3">${title}</h3>
-          <div class="space-y-2.5">
-            ${cats.map((c) => {
-              const v = counts[c.key] || 0;
-              return `<div class="grid grid-cols-[7.5rem_1fr_2rem] items-center gap-2 text-xs">
-                <span class="truncate text-gray-600">${c.label}</span>
-                <span class="h-3 bg-gray-100 rounded-full overflow-hidden"><span class="block h-full rounded-full ${c.bar}" style="width:${(v / max) * 100}%"></span></span>
-                <span class="text-right font-bold tabular-nums">${v}</span>
-              </div>`;
-            }).join('')}
-          </div>
-        </div>`;
-    }
-    function renderInsight() {
-      const plays = events.filter((e) => e.type === 'play');
-      const shares = events.filter((e) => e.type === 'share');
-      const likedList = Object.entries(liked).map(([id, v]) => ({ id, cat: v.cat, title: v.title }));
-      const score = {};
-      const add = (e, pts) => { const s = score[e.id] || (score[e.id] = { id: e.id, title: e.title, cat: e.cat, like: 0, play: 0, share: 0, pts: 0 }); s.pts += pts; return s; };
-      likedList.forEach((e) => { add(e, 3).like = 1; });
-      plays.forEach((e) => { add(e, 2).play++; });
-      shares.forEach((e) => { add(e, 2).share++; });
-      const rank = Object.values(score).sort((a, b) => b.pts - a.pts).slice(0, 10);
-      const stat = (label, v) => `<div class="bg-white rounded-xl border border-gray-200 p-3 text-center"><p class="text-2xl font-black tabular-nums">${v}</p><p class="text-[11px] text-gray-500 font-bold">${label}</p></div>`;
-      $('insightBody').innerHTML = `
-        <div class="grid grid-cols-2 gap-2">${stat('❤️ 気になる', likedList.length)}${stat('🎧 再生', plays.length)}${stat('🔗 シェア', shares.length)}${stat('✅ アクション実践', Object.keys(done).length)}</div>
-        ${barBlock('カテゴリー別 アクション実践数', countBy(events.filter((e) => e.type === 'action_done'), 'cat'))}
-        ${barBlock('カテゴリー別「気になる」数', countBy(likedList, 'cat'))}
-        ${barBlock('カテゴリー別 Podcast再生数', countBy(plays, 'cat'))}
-        <div class="bg-white rounded-xl border border-gray-200 p-4">
-          <h3 class="text-sm font-black mb-1">注目記事ランキング</h3>
-          <p class="text-[11px] text-gray-400 mb-3">気になる＝3点、再生・シェア＝各2点</p>
-          ${rank.length ? `<ol class="space-y-3">${rank.map((r, i) => `
-            <li class="flex gap-3">
-              <span class="shrink-0 w-6 text-center font-black ${i < 3 ? 'text-navy' : 'text-gray-400'}">${i + 1}</span>
-              <div class="min-w-0">
-                <p class="text-[13px] font-bold leading-snug break-words">${esc(r.title)}</p>
-                <p class="text-[11px] text-gray-500">${catOf(r.cat).label}・❤️${r.like} 🎧${r.play} 🔗${r.share}</p>
-              </div>
-            </li>`).join('')}</ol>` : '<p class="text-xs text-gray-400">まだデータがありません。記事で「気になる」や再生を試してみてください。</p>'}
-        </div>
-        <div class="bg-white rounded-xl border border-gray-200 p-4 space-y-2">
-          <p class="text-[11px] text-gray-500 leading-relaxed">この画面は<b>この端末に保存された記録だけ</b>を集計しています。全ユーザー分は Googleアナリティクス または Supabase の管理画面で確認してください（config.js で設定）。</p>
-          <p class="text-[11px] text-gray-500">送信設定：${remoteEnabled ? '有効' : '未設定'}／この端末の同意：${consent === 'yes' ? '協力する' : consent === 'no' ? '協力しない' : '未回答'}</p>
-          <div class="flex gap-2">
-            <button data-export class="flex-1 h-10 rounded-full bg-navy text-white text-xs font-bold">JSONを書き出す</button>
-            <button data-reset class="flex-1 h-10 rounded-full bg-gray-100 text-gray-700 text-xs font-bold">記録をリセット</button>
-          </div>
-        </div>`;
-    }
-    function openInsight() { renderInsight(); $('insight').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
-    function closeInsight() {
-      $('insight').classList.add('hidden');
-      document.body.style.overflow = '';
-      if (location.hash === '#insight') history.replaceState(null, '', location.pathname + location.search);
-    }
-    let betaTaps = [];
-    $('betaBadge').addEventListener('click', () => {
-      const now = Date.now();
-      betaTaps = betaTaps.filter((t) => now - t < 3000).concat(now);
-      if (betaTaps.length >= 5) { betaTaps = []; openInsight(); }
-    });
-    window.addEventListener('hashchange', () => { if (location.hash === '#insight') openInsight(); });
-
-    // ================= iPhone向け「ホーム画面に追加」案内 =================
+    // ================= iPhone向け案内 =================
     (function iosBanner() {
       const ua = navigator.userAgent;
       const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -1143,12 +1013,12 @@
         if (d.nav === 'live') { view = 'live'; renderAll(); $('liveSection').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
         view = d.nav; renderAll(); window.scrollTo(0, 0); return;
       }
-      if (d.speak) { const item = findItem(d.speak); if (!item) { toast('この記事は現在の一覧にないため再生できません'); return; } if (speakingId === item.id) stopSpeaking(); else speak(item); return; }
+      if (d.speak) { const item = findItem(d.speak); if (!item) return; if (speakingId === item.id) stopSpeaking(); else speak(item); return; }
       if (d.like) { const item = findItem(d.like) || (liked[d.like] && { id: d.like, ...liked[d.like] }); if (item) toggleLike(item); return; }
       if (d.share) { const item = findItem(d.share) || (liked[d.share] && { id: d.share, ...liked[d.share] }); if (item) share(item); return; }
       if (d.open) {
         openSheet(d.open);
-        if (d.jump) { const el = document.getElementById(d.jump); if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 250); }
+        if (d.jump) { const el = document.getElementById(d.jump); if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 220); }
         return;
       }
       if (d.consent) { setConsent(d.consent); return; }
@@ -1169,41 +1039,23 @@
         return;
       }
       if (d.retry !== undefined) { loadLive(); return; }
-      if (d.export !== undefined) {
-        const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), liked, events }, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob); a.download = 'nexta-insight.json';
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-        return;
-      }
-      if (d.reset !== undefined) {
-        if (confirm('この端末の「気になる」と再生・シェアの記録をすべて消します。よろしいですか？')) {
-          liked = {}; events = []; done = {}; store.set('liked', liked); store.set('events', events); store.set('done', done); renderInsight(); renderAll();
-        }
-      }
     });
     $('reload').addEventListener('click', loadLive);
     $('playerStop').addEventListener('click', () => stopSpeaking());
     $('sheetClose').addEventListener('click', closeSheet);
-    $('sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet') closeSheet(); });
-    $('insightClose').addEventListener('click', closeInsight);
-    document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape') return;
-      if (!$('insight').classList.contains('hidden')) closeInsight();
-      else if (openId) closeSheet();
-    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openId) closeSheet(); });
     window.addEventListener('pagehide', () => { if (synth) synth.cancel(); });
 
     // ================= 起動 =================
+    $('reload').innerHTML = ICON.refresh();
+    $('iosBannerClose').innerHTML = ICON.close('w-4 h-4');
+    $('sheetClose').innerHTML = ICON.close();
+    renderDateline();
     renderTabs();
-    renderTicker();
     renderAll();
     loadLive();
-    // 送信先が設定されていて、まだ同意を聞いていなければバナーを出す
     if (remoteEnabled && consent === null) $('consentBanner').classList.remove('hidden');
     loadGA();
-    if (location.hash === '#insight') openInsight();
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
     }
